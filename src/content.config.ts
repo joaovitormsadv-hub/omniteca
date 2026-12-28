@@ -5,6 +5,7 @@ const historias = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/historias' }),
   schema: z.object({
     titulo: z.string().max(90),
+    chamada: z.string().min(1).max(90).optional(), // título curto, só para a chamada da capa
     linhaFina: z.string().max(200),
     categoria: z.enum(['historia', 'ciencia', 'expedicoes']),
     data: z.coerce.date(),

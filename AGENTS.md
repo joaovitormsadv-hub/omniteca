@@ -114,3 +114,9 @@ A foto vem do **Wikimedia Commons**, de preferência em **domínio público** (f
 - Ao publicar só uma história, crie apenas o arquivo dela em `src/content/historias/`; não mexa no visual nem na configuração ao mesmo tempo.
 - `src/config.js` e `wrangler.jsonc`: só altere com pedido do João.
 - Nunca coloque senhas, chaves ou tokens em arquivos deste repositório (ele é público).
+
+## Verificação antes do lançamento
+
+- Sem alterar a URL da história, prefira um título que identifique o assunto e a pergunta. A chamada da página inicial pode usar o campo opcional `chamada` (até 90 caracteres). Preserve títulos fiéis ao conteúdo.
+- Foto local opcional: salve uma cópia otimizada em `src/assets/capas/<slug>.webp` e registre o nome exato do original do Commons, crédito e licença no Markdown. Preserve o enquadramento original no arquivo e identifique alterações nas imagens com atribuição obrigatória. Troque também essa cópia ao trocar o original. Sem cópia local, usa-se o Commons; sem foto, a capa gráfica.
+- Depois de `npm run build`, rode `node scripts/verificar-seo.mjs`. A revisão é local e não confirma que o domínio esteja no ar ou indexado. Antes de enviar uma mudança para `main`, peça aprovação para a publicação.

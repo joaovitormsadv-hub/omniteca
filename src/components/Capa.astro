@@ -1,14 +1,25 @@
 ---
+import { getImage } from 'astro:assets';
+import { capaLocal } from '../data/capas.js';
 import { fotoUrl } from '../data/util.js';
 import { CATEGORIAS } from '../config.js';
 const { historia, largura = 1200, carregar = 'lazy' } = Astro.props;
 const cat = CATEGORIAS[historia.data.categoria];
 const foto = historia.data.foto;
+const local = foto && capaLocal(historia);
+const pequena = local && await getImage({ src: local, width: 560, format: 'webp', quality: 75 });
+const tamanhos = largura <= 800
+  ? '(max-width: 690px) calc(100vw - 40px), 380px'
+  : '(max-width: 820px) 100vw, ' + (largura === 1400 ? '640px' : '940px');
 ---
 <div class="capa" style={`--cor:${cat.cor}`}>
   <span class="glifo">{cat.nome.charAt(0)}</span>
   {foto && (
-    <img src={fotoUrl(foto.arquivo, largura)} alt={foto.descricao} loading={carregar} decoding="async"
+    <img src={local ? local.src : fotoUrl(foto.arquivo, largura)}
+      srcset={local ? `${pequena.src} 560w, ${local.src} ${local.width}w` : undefined}
+      sizes={local ? tamanhos : undefined} width={local?.width} height={local?.height}
+      alt={foto.descricao} loading={carregar} decoding="async"
+      fetchpriority={carregar === 'eager' ? 'high' : undefined}
       onerror="this.classList.add('falhou')" referrerpolicy="no-referrer" />
   )}
 </div>

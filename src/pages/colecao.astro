@@ -4,7 +4,7 @@ import Cartao from '../components/Cartao.astro';
 import { historias } from '../data/util.js';
 const todas = await historias();
 ---
-<Base titulo="Minha coleção" descricao="As histórias que você guardou na Omniteca." ativo="colecao">
+<Base naoIndexar titulo="Minha coleção" descricao="As histórias que você guardou na Omniteca." ativo="colecao">
   <div class="envoltorio">
     <div class="pagina" style="max-width:none;padding-left:0;padding-right:0;padding-bottom:20px">
       <h1>Minha coleção</h1>
