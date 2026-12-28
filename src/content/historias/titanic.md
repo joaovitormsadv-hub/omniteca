@@ -1,34 +1,40 @@
 ---
-titulo: "O que se sabia sobre o Titanic na manhã seguinte?"
-linhaFina: "Horas depois do naufrágio, jornais publicaram que todos estavam salvos. Como uma notícia tão errada chegou às primeiras páginas?"
+titulo: "Titanic: por que os jornais disseram que todos estavam salvos?"
+linhaFina: "Em 15 de abril de 1912, um jornal anunciou que o Titanic seguia a reboque para o Canadá. A essa altura, o navio já estava no fundo do Atlântico."
 categoria: historia
 data: 2026-12-25
 foto:
-  arquivo: "RMS_Titanic_3.jpg"
-  descricao: "O Titanic deixando Southampton, na Inglaterra, em 10 de abril de 1912"
-  credito: "Autor desconhecido"
+  arquivo: "RMS_Titanic_3_(cropped_to_ship).jpg"
+  descricao: "O Titanic ao partir de Southampton, em 10 de abril de 1912, em recorte da fotografia original"
+  credito: "Francis Godolphin Osbourne Stuart"
   licenca: "Domínio público"
 fontes:
-  - nome: "Wikipédia: Naufrágio do RMS Titanic"
-    url: "https://pt.wikipedia.org/wiki/Naufr%C3%A1gio_do_RMS_Titanic"
-  - nome: "Wikipédia: RMS Titanic"
-    url: "https://pt.wikipedia.org/wiki/RMS_Titanic"
+  - nome: "Biblioteca do Congresso dos EUA: as manchetes dos jornais de abril de 1912"
+    url: "https://guides.loc.gov/chronicling-america-sinking-titanic/selected-articles"
+  - nome: "Biblioteca do Congresso dos EUA: como as versões do naufrágio foram mudando"
+    url: "https://blogs.loc.gov/teachers/2017/04/information-literacy-how-does-the-news-change-over-time-the-sinking-of-the-titanic/"
+  - nome: "Arquivos Nacionais dos EUA: o aviso de gelo nos documentos do Titanic"
+    url: "https://www.archives.gov/publications/prologue/2012/spring/poh-titanic-ice-report"
 ---
 
-Às 2h20 da madrugada de 15 de abril de 1912, o Titanic desapareceu nas águas geladas do Atlântico Norte, menos de três horas depois de bater num iceberg. Mais de 1.500 pessoas morreram. Só que, na manhã seguinte, muita gente nos Estados Unidos e na Europa leu exatamente o contrário.
+Às 2h20 da madrugada de 15 de abril de 1912, o Titanic desapareceu nas águas geladas do Atlântico Norte, menos de três horas depois de bater num iceberg. Mais de 1.500 pessoas morreram. Naquele mesmo dia, porém, houve quem abrisse o jornal e lesse que todos estavam a salvo.
 
 ## Como a notícia viajava em 1912?
 
 Não havia rádio em casa, nem televisão. A informação saía dos navios por telegrafia sem fio, em código Morse, e era captada por estações na costa. Dali seguia por cabo telegráfico até as redações. O alcance era curto, os operadores trabalhavam por turnos, e as mensagens de vários navios se misturavam no mesmo ar.
 
-Na noite do naufrágio, os pedidos de socorro do Titanic foram ouvidos por vários navios. Um deles, o *Carpathia*, mudou de rota e chegou ao local de madrugada. Recolheu cerca de 700 sobreviventes dos botes salva-vidas. E, para não congestionar o telégrafo, o comandante limitou as mensagens que saíam do navio.
+O *Carpathia* ouviu o pedido de socorro do Titanic e mudou de rumo. Quem estava em terra, porém, precisava entender duas coisas diferentes: quais navios tinham partido em socorro e quantas pessoas eles tinham conseguido recolher.
 
-## De onde veio o "todos salvos"?
+## O que os jornais publicaram em 15 de abril de 1912?
 
-Com poucas informações oficiais, os jornais montaram a notícia com pedaços de mensagens. Telegramas sobre outros navios, recados mal transcritos e boatos foram juntados como se falassem do Titanic. Algumas edições do dia 15 chegaram às bancas dizendo que todos os passageiros estavam a salvo e que o navio seguia, rebocado, para Halifax, no Canadá.
+A edição de 15 de abril do *Evening Bulletin*, de Honolulu, anunciava que todos os passageiros tinham sido salvos. Na mesma data, o *Washington Times* dava até o destino do Titanic: segundo o jornal, ele seguia a reboque para Halifax, no Canadá.
 
-Ao longo do dia, a verdade foi aparecendo. A empresa dona do navio, a White Star Line, confirmou que o Titanic tinha afundado. A lista de sobreviventes chegou aos poucos, nome por nome, enquanto famílias se aglomeravam na porta dos escritórios da companhia em Nova York e em Southampton.
+Uma notícia de que um navio estava indo ajudar podia ser verdadeira. A conclusão de que todos já tinham sido resgatados era outra coisa. Os jornais trabalhavam com relatos parciais, sem uma lista completa de quem estava nos botes. A Biblioteca do Congresso dos Estados Unidos sugere que o leitor procure, no texto do jornal, quem garantiu que o resgate tinha dado certo.
 
-## O que mudou depois disso?
+## Como conferir o que os jornais diziam?
 
-O naufrágio levou a regras novas de segurança no mar: botes salva-vidas para todos a bordo e escuta de rádio permanente, 24 horas por dia, nos navios de passageiros. A confusão daquela manhã também deixou uma lição que vale até hoje: nas primeiras horas de uma grande notícia, o que circula costuma ser uma mistura de fato, pressa e boato. A pergunta "quem confirmou isso?" é mais antiga do que parece.
+No acervo da Biblioteca do Congresso, dá para abrir as páginas originais e comparar o que se publicou em dias diferentes. Compare a página do dia 15 com a do *San Francisco Call* de 18 de abril. Os mesmos arquivos que guardam a notícia de um reboque para o Canadá também guardam a notícia de que os sobreviventes estavam no *Carpathia*.
+
+A lista de nomes fazia toda a diferença para quem esperava notícias de um parente. O *Carpathia* tinha recolhido cerca de 700 pessoas. A manchete que prometia a volta de todos não podia dizer quais delas estavam a bordo.
+
+Nas edições seguintes, os leitores encontraram outra história. No dia 15, a promessa de que todos estavam salvos já tinha chegado ao Havaí. O navio que de fato levava os sobreviventes, o *Carpathia*, só chegaria a Nova York no dia 18.

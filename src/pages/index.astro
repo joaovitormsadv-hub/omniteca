@@ -8,16 +8,16 @@ import { CATEGORIAS, SITE } from '../config.js';
 
 const todas = await historias();
 const destaque = todas.find((h) => h.data.destaque) ?? todas[0];
-const resto = todas.filter((h) => h.id !== destaque.id);
 const cat = CATEGORIAS[destaque.data.categoria];
+const ordem = [destaque, ...todas.filter((h) => h.id !== destaque.id)];
 ---
-<Base ativo="historias">
+<Base titulo="Curiosidades de história, ciência e expedições" ativo="historias">
   <div class="envoltorio">
     <section class="destaque" aria-label="História em destaque">
       <Capa historia={destaque} largura={1400} carregar="eager" />
       <div class="texto">
         <span class="etiqueta">{cat.nome} · {destaque.minutos} min de leitura</span>
-        <h1><a href={`/${destaque.id}/`} style="text-decoration:none">{destaque.data.titulo}</a></h1>
+        <h1><a href={`/${destaque.id}/`}>{destaque.data.chamada ?? destaque.data.titulo}</a></h1>
         <p>{destaque.data.linhaFina}</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
           <a class="ler" href={`/${destaque.id}/`}>Ler história</a>
@@ -34,19 +34,23 @@ const cat = CATEGORIAS[destaque.data.categoria];
       </div>
     </div>
     <div class="grade" data-grade>
-      {resto.map((h) => <Cartao historia={h} />)}
+      {ordem.map((h) => <Cartao historia={h} destaque={h.id === destaque.id} />)}
     </div>
     <p class="vazio" data-sem-resultado hidden>Ainda não há histórias nesta gaveta. Volte em breve.</p>
   </div>
 
   <script is:inline>
   {
+    const destaque = document.querySelector('.destaque');
+    const titulo = document.querySelector('#historias h2');
     const botoes = document.querySelectorAll('[data-filtro]');
     const cartoes = document.querySelectorAll('[data-grade] .cartao');
     const vazio = document.querySelector('[data-sem-resultado]');
     const aplicar = (f) => {
+      destaque.hidden = f !== 'todas';
+      titulo.textContent = f === 'todas' ? 'Mais descobertas' : 'Histórias';
       let n = 0;
-      cartoes.forEach((c) => { const ok = f === 'todas' || c.dataset.cat === f; c.hidden = !ok; if (ok) n++; });
+      cartoes.forEach((c) => { const ok = f === 'todas' ? !c.hasAttribute('data-destaque') : c.dataset.cat === f; c.hidden = !ok; if (ok) n++; });
       botoes.forEach((b) => b.setAttribute('aria-pressed', b.dataset.filtro === f ? 'true' : 'false'));
       vazio.hidden = n > 0;
     };
