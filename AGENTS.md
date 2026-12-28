@@ -1,12 +1,58 @@
-# Omniteca: instruções para o Claude
+# AGENTS.md: instruções para o ChatGPT / Codex
 
-A Omniteca (https://aomniteca.com.br, lema "O mundo inteiro cabe aqui.") é um gabinete de curiosidades em forma de site: histórias curtas e verdadeiras de **história**, **ciência** e **expedições**, em português do Brasil, para o público em geral. O dono é o João, que não é programador: explique tudo em português simples.
+Este arquivo explica o projeto para quem for editar o site com o ChatGPT (Codex). Leia tudo antes de mudar qualquer coisa.
 
-O site é feito em Astro e publicado pelo Cloudflare Workers a cada push na branch `main` deste repositório (`joaovitormsadv-hub/omniteca`). As histórias são arquivos Markdown em `src/content/historias/`. O canal do YouTube é https://www.youtube.com/@Omnitec4.
+## O que é a Omniteca
 
-## Tarefa de cada execução agendada: uma história nova
+A Omniteca (https://aomniteca.com.br, lema "O mundo inteiro cabe aqui.") é um gabinete de curiosidades em forma de site: histórias curtas e verdadeiras de **história**, **ciência** e **expedições**, em português do Brasil, para o público em geral. O dono é o João, que não é programador: explique tudo em português simples, passo a passo.
 
-Cada execução publica **exatamente uma** história nova.
+- Canal do YouTube: https://www.youtube.com/@Omnitec4
+- Versão original do site (referência de visual): https://omniteca.joaovitorms-adv.chatgpt.site
+
+## Como o projeto funciona
+
+- Site estático feito em **Astro 5** (Node 20+).
+- Hospedagem: **Cloudflare Workers** (configuração em `wrangler.jsonc`). O Cloudflare está ligado a este repositório: **cada push na branch `main` publica o site sozinho** (build `npm run build`, deploy `npx wrangler deploy`). Por isso, só faça push na `main` quando o João aprovar.
+- As histórias são arquivos Markdown em `src/content/historias/`. Cada arquivo vira a página `/<nome-do-arquivo>/`.
+
+Comandos:
+
+```bash
+npm ci           # instala as dependências
+npm run dev      # abre o site em http://localhost:4321
+npm run build    # gera a pasta dist/ (precisa passar sem erro antes de qualquer push)
+```
+
+## Mapa dos arquivos
+
+| Arquivo ou pasta | O que é |
+|---|---|
+| `src/config.js` | Nome, endereço (`url`), YouTube e as 3 categorias (nome e cor) |
+| `src/styles/global.css` | Todo o visual: cores, fontes, espaçamentos, cartões, topo, rodapé |
+| `src/layouts/Base.astro` | Estrutura de todas as páginas: `<head>` (SEO), topo com menu, gaveta, rodapé e o script da coleção |
+| `src/components/` | Peças reutilizadas: `Logo.astro`, `Capa.astro` (foto ou capa colorida), `Cartao.astro`, `Guardar.astro` |
+| `src/pages/index.astro` | Página inicial: história em destaque, filtros e grade de histórias |
+| `src/pages/[slug].astro` | Página de cada história |
+| `src/pages/categoria/[cat].astro` | Página de cada categoria |
+| `src/pages/colecao.astro` | "Minha coleção" (histórias guardadas no navegador, em `localStorage`, chave `omniteca:colecao`) |
+| `src/pages/sobre.astro`, `src/pages/404.astro` | Sobre e página de erro |
+| `src/pages/rss.xml.js`, `src/pages/robots.txt.js` | RSS e robots; o sitemap é gerado pelo `@astrojs/sitemap` |
+| `src/content.config.ts` | Formato obrigatório do cabeçalho das histórias (o build falha se não seguir) |
+| `public/` | Arquivos servidos como estão: `favicon.svg`, `og.png` (imagem de compartilhamento) |
+| `wrangler.jsonc` | Configuração do Cloudflare. Não altere sem necessidade |
+
+## Visual: seguir a arte original
+
+O visual atual foi feito sem acesso ao código da versão original e **ainda não segue a arte aprovada**. A referência é a versão original em https://omniteca.joaovitorms-adv.chatgpt.site (logo, cores, fontes, capas e disposição). Ao ajustar:
+
+- Copie a arte original (cores, fontes, logo `logo.png`, capas, ordem e estilo das seções); não invente um visual novo.
+- Mantenha as funções que já existem: filtros por categoria, "Minha coleção" (botão Guardar), gaveta com "história aleatória", páginas de categoria, SEO (título, descrição, Open Graph, dados estruturados), sitemap e RSS.
+- Imagens novas (logo, capas) entram em `public/` e são chamadas com caminho começando por `/` (ex.: `/logo.png`).
+- Depois de mudar, rode `npm run build` e confira as páginas com `npm run dev` antes de propor o push.
+
+## Como publicar uma história nova
+
+Cada história nova segue estes passos.
 
 1. `git pull origin main`.
 2. Liste as histórias existentes (`ls src/content/historias/` e os títulos) para não repetir assunto. Alterne as categorias: não repita a categoria da história mais recente.
@@ -63,10 +109,8 @@ A foto vem do **Wikimedia Commons**, de preferência em **domínio público** (f
 - Confira a licença na página do arquivo. Não use fotos marcadas como "fair use", com direitos reservados, de agências (Getty, AP, Reuters) ou de veículos de imprensa.
 - `credito` e `licenca` exatamente como no Commons.
 
-## Arquivos do projeto
+## Cuidados
 
-- `src/content/historias/`: as histórias. Durante a tarefa agendada, só crie um arquivo aqui.
-- `src/config.js`: nome, endereço, YouTube e categorias. Não altere sem pedido do João.
-- `src/layouts/`, `src/pages/`, `src/components/`, `src/styles/`: visual do site. Não altere durante a tarefa agendada.
-- `src/content.config.ts`: formato obrigatório do frontmatter. O build falha se a história não seguir o formato.
-- `wrangler.jsonc`: configuração do Cloudflare. Não altere.
+- Ao publicar só uma história, crie apenas o arquivo dela em `src/content/historias/`; não mexa no visual nem na configuração ao mesmo tempo.
+- `src/config.js` e `wrangler.jsonc`: só altere com pedido do João.
+- Nunca coloque senhas, chaves ou tokens em arquivos deste repositório (ele é público).

@@ -4,7 +4,7 @@ O mundo inteiro cabe aqui. Histórias curtas de história, ciência e expediçõ
 
 - Site: https://aomniteca.com.br
 - Feito com [Astro](https://astro.build) e publicado no Cloudflare Workers a cada push na `main`.
-- Histórias em `src/content/historias/` (Markdown). Regras de escrita e de fotos em `CLAUDE.md`.
+- Histórias em `src/content/historias/` (Markdown). Instruções completas (estrutura, visual, regras de escrita e de fotos) em `AGENTS.md`.
 
 ## Rodar no computador
 
