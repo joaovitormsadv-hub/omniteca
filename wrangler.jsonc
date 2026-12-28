@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers: publica a pasta dist/ gerada pelo "npm run build".
+  "name": "omniteca",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

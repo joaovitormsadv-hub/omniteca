@@ -1,0 +1,26 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const historias = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/historias' }),
+  schema: z.object({
+    titulo: z.string().max(90),
+    linhaFina: z.string().max(200),
+    categoria: z.enum(['historia', 'ciencia', 'expedicoes']),
+    data: z.coerce.date(),
+    destaque: z.boolean().default(false),
+    foto: z
+      .object({
+        arquivo: z.string(), // nome do arquivo no Wikimedia Commons, ex.: "RMS_Titanic_3.jpg"
+        descricao: z.string(),
+        credito: z.string(),
+        licenca: z.string(), // ex.: "Domínio público", "CC BY 4.0"
+        licencaUrl: z.string().url().optional(),
+      })
+      .optional(),
+    fontes: z.array(z.object({ nome: z.string(), url: z.string().url() })).min(1),
+    rascunho: z.boolean().default(false),
+  }),
+});
+
+export const collections = { historias };

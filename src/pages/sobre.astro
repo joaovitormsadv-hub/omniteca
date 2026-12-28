@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config.js';
+---
+<Base titulo="Sobre a Omniteca" descricao="A Omniteca é um gabinete de curiosidades de hoje: histórias curtas de história, ciência e expedições, contadas a partir de uma pergunta e com as fontes à mostra." ativo="sobre">
+  <div class="pagina">
+    <span class="etiqueta" style="--cor:#c8952e">Sobre</span>
+    <h1>{SITE.lema}</h1>
+    <p>Antigamente, colecionadores guardavam em armários de muitas gavetas tudo o que achavam curioso: fósseis, mapas, conchas, instrumentos, objetos de terras distantes. Eram os gabinetes de curiosidades, avôs dos museus.</p>
+    <p>A Omniteca é um gabinete desses, só que de histórias. Cada gaveta guarda um episódio real de história, ciência ou exploração que vale a pena conhecer, contado em poucos minutos de leitura.</p>
+    <h2>Como contamos as histórias</h2>
+    <p>Toda história começa com uma pergunta. A partir dela, vamos atrás de documentos, pesquisas, arquivos e relatos da época, e as principais fontes ficam no fim de cada texto, em "Para saber mais". As fotos são de arquivo, quase sempre de domínio público, sempre com o crédito e a licença indicados.</p>
+    <h2>Sua coleção</h2>
+    <p>Gostou de uma história? Toque em "Guardar" e ela vai para a sua coleção. A coleção fica salva no seu navegador, sem cadastro: se você limpar os dados do navegador ou trocar de aparelho, ela não vai junto. Sem ideia do que ler? Abra a gaveta e peça uma história aleatória.</p>
+    <h2>Também em vídeo</h2>
+    <p>Algumas histórias da Omniteca também viram vídeo no nosso <a href={SITE.youtube} target="_blank" rel="noopener">canal no YouTube</a>.</p>
+  </div>
+</Base>

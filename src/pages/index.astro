@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Capa from '../components/Capa.astro';
+import Cartao from '../components/Cartao.astro';
+import Guardar from '../components/Guardar.astro';
+import { historias } from '../data/util.js';
+import { CATEGORIAS, SITE } from '../config.js';
+
+const todas = await historias();
+const destaque = todas.find((h) => h.data.destaque) ?? todas[0];
+const resto = todas.filter((h) => h.id !== destaque.id);
+const cat = CATEGORIAS[destaque.data.categoria];
+---
+<Base ativo="historias">
+  <div class="envoltorio">
+    <section class="destaque" aria-label="História em destaque">
+      <Capa historia={destaque} largura={1400} carregar="eager" />
+      <div class="texto">
+        <span class="etiqueta">{cat.nome} · {destaque.minutos} min de leitura</span>
+        <h1><a href={`/${destaque.id}/`} style="text-decoration:none">{destaque.data.titulo}</a></h1>
+        <p>{destaque.data.linhaFina}</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <a class="ler" href={`/${destaque.id}/`}>Ler história</a>
+          <Guardar slug={destaque.id} />
+        </div>
+      </div>
+    </section>
+
+    <div class="secao-titulo" id="historias">
+      <h2>Mais descobertas</h2>
+      <div class="filtros" role="group" aria-label="Filtrar por categoria">
+        <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+        {Object.entries(CATEGORIAS).map(([id, c]) => <button type="button" data-filtro={id} aria-pressed="false">{c.nome}</button>)}
+      </div>
+    </div>
+    <div class="grade" data-grade>
+      {resto.map((h) => <Cartao historia={h} />)}
+    </div>
+    <p class="vazio" data-sem-resultado hidden>Ainda não há histórias nesta gaveta. Volte em breve.</p>
+  </div>
+
+  <script is:inline>
+  {
+    const botoes = document.querySelectorAll('[data-filtro]');
+    const cartoes = document.querySelectorAll('[data-grade] .cartao');
+    const vazio = document.querySelector('[data-sem-resultado]');
+    const aplicar = (f) => {
+      let n = 0;
+      cartoes.forEach((c) => { const ok = f === 'todas' || c.dataset.cat === f; c.hidden = !ok; if (ok) n++; });
+      botoes.forEach((b) => b.setAttribute('aria-pressed', b.dataset.filtro === f ? 'true' : 'false'));
+      vazio.hidden = n > 0;
+    };
+    botoes.forEach((b) => b.addEventListener('click', () => aplicar(b.dataset.filtro)));
+  }
+  </script>
+</Base>

@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Capa from '../components/Capa.astro';
+import Cartao from '../components/Cartao.astro';
+import Guardar from '../components/Guardar.astro';
+import { render } from 'astro:content';
+import { historias, fotoUrl, commonsPagina, dataExtenso } from '../data/util.js';
+import { CATEGORIAS, SITE } from '../config.js';
+
+export async function getStaticPaths() {
+  const todas = await historias();
+  return todas.map((h) => ({ params: { slug: h.id }, props: { historia: h, todas } }));
+}
+const { historia, todas } = Astro.props;
+const { Content } = await render(historia);
+const d = historia.data;
+const cat = CATEGORIAS[d.categoria];
+const url = new URL(`/${historia.id}/`, Astro.site).href;
+const relacionadas = [
+  ...todas.filter((h) => h.id !== historia.id && h.data.categoria === d.categoria),
+  ...todas.filter((h) => h.id !== historia.id && h.data.categoria !== d.categoria),
+].slice(0, 3);
+const imagem = d.foto ? fotoUrl(d.foto.arquivo, 1200) : undefined;
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: d.titulo, description: d.linhaFina,
+  datePublished: d.data.toISOString(), inLanguage: 'pt-BR', url, mainEntityOfPage: url,
+  articleSection: cat.nome, image: imagem ? [imagem] : undefined,
+  author: { '@type': 'Organization', name: SITE.nome, url: SITE.url },
+  publisher: { '@type': 'Organization', name: SITE.nome, url: SITE.url },
+};
+const whats = `https://wa.me/?text=${encodeURIComponent(`${d.titulo} ${url}`)}`;
+---
+<Base titulo={d.titulo} descricao={d.linhaFina} imagem={imagem} tipo="article" jsonld={jsonld}>
+  <article style={`--cor:${cat.cor}`}>
+    <header class="materia" style="padding-bottom:0">
+      <a class="etiqueta" href={`/categoria/${d.categoria}/`}>{cat.nome}</a>
+      <span class="meta"> · {historia.minutos} min de leitura · {dataExtenso(d.data)}</span>
+      <h1>{d.titulo}</h1>
+      <p class="linha-fina">{d.linhaFina}</p>
+      <div class="acoes">
+        <Guardar slug={historia.id} />
+        <a class="botao-claro" href={whats} target="_blank" rel="noopener">Enviar no WhatsApp</a>
+        <button type="button" class="botao-claro" data-copiar={url}>Copiar link</button>
+      </div>
+    </header>
+    <figure class="foto-materia">
+      <Capa historia={historia} largura={1600} carregar="eager" />
+      {d.foto && (
+        <figcaption>
+          {d.foto.descricao}. Foto: {d.foto.credito} ·{' '}
+          <a href={d.foto.licencaUrl ?? commonsPagina(d.foto.arquivo)} target="_blank" rel="noopener">{d.foto.licenca}</a>, via{' '}
+          <a href={commonsPagina(d.foto.arquivo)} target="_blank" rel="noopener">Wikimedia Commons</a>
+        </figcaption>
+      )}
+    </figure>
+    <div class="materia corpo-texto">
+      <Content />
+      <aside class="saber-mais">
+        <h2>Para saber mais</h2>
+        <ul>{d.fontes.map((f) => <li><a href={f.url} target="_blank" rel="noopener">{f.nome}</a></li>)}</ul>
+      </aside>
+    </div>
+  </article>
+
+  <div class="envoltorio">
+    <div class="secao-titulo"><h2>Continue explorando</h2></div>
+    <div class="grade">{relacionadas.map((h) => <Cartao historia={h} />)}</div>
+  </div>
+
+  <script is:inline>
+  document.querySelectorAll('[data-copiar]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copiar); b.textContent = 'Link copiado'; } catch { b.textContent = b.dataset.copiar; }
+  }));
+  </script>
+</Base>

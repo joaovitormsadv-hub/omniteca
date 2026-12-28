@@ -1,0 +1,19 @@
+---
+import Capa from './Capa.astro';
+import Guardar from './Guardar.astro';
+import { CATEGORIAS } from '../config.js';
+const { historia } = Astro.props;
+const cat = CATEGORIAS[historia.data.categoria];
+---
+<article class="cartao" data-cat={historia.data.categoria} style={`--cor:${cat.cor}`}>
+  <Capa historia={historia} largura={800} />
+  <div class="corpo">
+    <span class="etiqueta">{cat.nome}</span>
+    <h3><a href={`/${historia.id}/`}>{historia.data.titulo}</a></h3>
+    <p>{historia.data.linhaFina}</p>
+    <div class="rodape">
+      <span class="meta">{historia.minutos} min de leitura</span>
+      <Guardar slug={historia.id} />
+    </div>
+  </div>
+</article>

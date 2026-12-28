@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Cartao from '../components/Cartao.astro';
+import { historias } from '../data/util.js';
+const todas = await historias();
+---
+<Base titulo="Minha coleção" descricao="As histórias que você guardou na Omniteca." ativo="colecao">
+  <div class="envoltorio">
+    <div class="pagina" style="max-width:none;padding-left:0;padding-right:0;padding-bottom:20px">
+      <h1>Minha coleção</h1>
+      <p style="color:var(--tinta-2);margin:0">As histórias que você guardou ficam aqui, salvas neste navegador. Se você limpar os dados do navegador, a coleção é apagada.</p>
+    </div>
+    <div class="grade" data-colecao>
+      {todas.map((h) => <div data-item={h.id} hidden><Cartao historia={h} /></div>)}
+    </div>
+    <div class="vazio" data-vazio hidden>
+      <p style="margin:0 0 14px">Sua coleção ainda está vazia. Toque em <strong>Guardar</strong> em qualquer história para trazê-la para cá.</p>
+      <a class="ler" href="/#historias">Explorar histórias</a>
+    </div>
+  </div>
+  <script is:inline>
+  {
+    const grade = document.querySelector('[data-colecao]');
+    const vazio = document.querySelector('[data-vazio]');
+    const mostrar = () => {
+      let lista = []; try { lista = JSON.parse(localStorage.getItem('omniteca:colecao')) || []; } catch {}
+      const itens = [...grade.querySelectorAll('[data-item]')];
+      itens.forEach((i) => { i.hidden = !lista.includes(i.dataset.item); });
+      lista.forEach((s) => { const i = grade.querySelector(`[data-item="${CSS.escape(s)}"]`); if (i) grade.appendChild(i); });
+      vazio.hidden = itens.some((i) => !i.hidden);
+    };
+    document.addEventListener('colecao-mudou', mostrar);
+    mostrar();
+  }
+  </script>
+</Base>
