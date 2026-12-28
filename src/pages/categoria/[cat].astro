@@ -14,14 +14,14 @@ const lista = (await historias()).filter((h) => h.data.categoria === cat);
 <Base titulo={`Histórias de ${c.nome}`} descricao={c.descricao}>
   <div class="envoltorio">
     <div class="pagina" style="max-width:none;padding-left:0;padding-right:0;padding-bottom:10px">
-      <span class="etiqueta" style={`--cor:${c.cor}`}>Gaveta</span>
+      <span class="badge" style={`--cor:${c.cor}`}>Gaveta</span>
       <h1>{c.nome}</h1>
       <p class="linha-fina" style="font-size:20px;color:var(--tinta-2);margin:0">{c.descricao}</p>
     </div>
-    <div class="filtros" style="margin:18px 0 28px">
+    <div class="filters" style="margin:18px 0 28px">
       <a href="/#historias">Todas</a>
-      {Object.entries(CATEGORIAS).map(([id, x]) => <a href={`/categoria/${id}/`} aria-pressed={id === cat ? 'true' : 'false'}>{x.nome}</a>)}
+      {Object.entries(CATEGORIAS).map(([id, x]) => <a href={`/categoria/${id}/`} aria-current={id === cat ? 'page' : undefined}>{x.nome}</a>)}
     </div>
-    {lista.length ? <div class="grade">{lista.map((h) => <Cartao historia={h} />)}</div> : <p class="vazio">Ainda não há histórias nesta gaveta. Volte em breve.</p>}
+    {lista.length ? <div class="grid">{lista.map((h) => <Cartao historia={h} />)}</div> : <p class="vazio">Ainda não há histórias nesta gaveta. Volte em breve.</p>}
   </div>
 </Base>

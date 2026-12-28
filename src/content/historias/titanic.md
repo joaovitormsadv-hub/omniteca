@@ -4,9 +4,9 @@ linhaFina: "Horas depois do naufrágio, jornais publicaram que todos estavam sal
 categoria: historia
 data: 2026-12-25
 foto:
-  arquivo: "RMS_Titanic_3.jpg"
-  descricao: "O Titanic deixando Southampton, na Inglaterra, em 10 de abril de 1912"
-  credito: "Autor desconhecido"
+  arquivo: "RMS_Titanic_3_(cropped_to_ship).jpg"
+  descricao: "O Titanic ao partir de Southampton, em 10 de abril de 1912, em recorte da fotografia original"
+  credito: "Francis Godolphin Osbourne Stuart"
   licenca: "Domínio público"
 fontes:
   - nome: "Wikipédia: Naufrágio do RMS Titanic"

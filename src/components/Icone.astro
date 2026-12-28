@@ -1,0 +1,6 @@
+---
+const svg=d=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'
+const icons={search:svg('<circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/>'),save:svg('<path d="M6 3h12v18l-6-4-6 4z"/>'),shuffle:svg('<path d="M3 5h3c5 0 7 14 12 14h3m-3-3 3 3-3 3M3 19h3q2 0 4-4m4-6q2-4 4-4h3m-3-3 3 3-3 3"/>'),yt:svg('<rect x="1" y="5" width="22" height="15" rx="5" fill="currentColor" stroke="none"/><path d="M10 9v7l6-3.5z" fill="white" stroke="none"/>'),clock:svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}
+const { nome } = Astro.props;
+---
+<Fragment set:html={icons[nome]} />

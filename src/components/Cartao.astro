@@ -1,19 +1,20 @@
 ---
 import Capa from './Capa.astro';
 import Guardar from './Guardar.astro';
+import Icone from './Icone.astro';
 import { CATEGORIAS } from '../config.js';
-const { historia } = Astro.props;
+import { colagem } from '../data/arte.js';
+const { historia, destaque = false } = Astro.props;
 const cat = CATEGORIAS[historia.data.categoria];
+const arte = colagem[historia.id];
 ---
-<article class="cartao" data-cat={historia.data.categoria} style={`--cor:${cat.cor}`}>
-  <Capa historia={historia} largura={800} />
-  <div class="corpo">
-    <span class="etiqueta">{cat.nome}</span>
-    <h3><a href={`/${historia.id}/`}>{historia.data.titulo}</a></h3>
-    <p>{historia.data.linhaFina}</p>
-    <div class="rodape">
-      <span class="meta">{historia.minutos} min de leitura</span>
-      <Guardar slug={historia.id} />
+<section class="cartao" hidden={destaque} data-destaque={destaque || undefined} data-cat={historia.data.categoria}>
+  <a href={`/${historia.id}/`}>
+    <div class:list={['photo', arte]} aria-hidden="true">
+      {!arte && <Capa historia={historia} largura={800} />}
     </div>
-  </div>
-</article>
+    <div class="meta">{cat.nome} <small><Icone nome="clock" />{historia.minutos} min de leitura</small></div>
+    <h3>{historia.data.titulo}</h3>
+  </a>
+  <Guardar slug={historia.id} />
+</section>

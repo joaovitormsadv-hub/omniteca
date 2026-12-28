@@ -6,7 +6,7 @@ data: 2026-12-23
 foto:
   arquivo: "BostonMolassesDisaster.jpg"
   descricao: "Vista do bairro North End, em Boston, logo depois do desastre do melaço, em janeiro de 1919"
-  credito: "Globe Newspaper Co."
+  credito: "Globe Newspaper Co. / Boston Public Library"
   licenca: "Domínio público"
 fontes:
   - nome: "Prefeitura de Boston: 100 anos do desastre do melaço (em inglês)"

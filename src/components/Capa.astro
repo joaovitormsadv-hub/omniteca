@@ -1,14 +1,11 @@
 ---
 import { fotoUrl } from '../data/util.js';
-import { CATEGORIAS } from '../config.js';
+import { capaLocal } from '../data/capas.js';
 const { historia, largura = 1200, carregar = 'lazy' } = Astro.props;
-const cat = CATEGORIAS[historia.data.categoria];
 const foto = historia.data.foto;
+const local = capaLocal(historia);
 ---
-<div class="capa" style={`--cor:${cat.cor}`}>
-  <span class="glifo">{cat.nome.charAt(0)}</span>
-  {foto && (
-    <img src={fotoUrl(foto.arquivo, largura)} alt={foto.descricao} loading={carregar} decoding="async"
-      onerror="this.classList.add('falhou')" referrerpolicy="no-referrer" />
-  )}
-</div>
+{foto && <img src={local?.src ?? fotoUrl(foto.arquivo, largura)}
+  width={local?.width} height={local?.height} alt={foto.descricao}
+  loading={carregar} decoding="async" fetchpriority={carregar === 'eager' ? 'high' : undefined}
+  referrerpolicy="no-referrer" />}

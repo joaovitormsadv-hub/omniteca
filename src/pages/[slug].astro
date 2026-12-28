@@ -1,10 +1,11 @@
 ---
+import { imagemArtigo } from '../data/capas.js';
 import Base from '../layouts/Base.astro';
 import Capa from '../components/Capa.astro';
 import Cartao from '../components/Cartao.astro';
 import Guardar from '../components/Guardar.astro';
 import { render } from 'astro:content';
-import { historias, fotoUrl, commonsPagina, dataExtenso } from '../data/util.js';
+import { historias, commonsPagina, dataExtenso } from '../data/util.js';
 import { CATEGORIAS, SITE } from '../config.js';
 
 export async function getStaticPaths() {
@@ -20,7 +21,7 @@ const relacionadas = [
   ...todas.filter((h) => h.id !== historia.id && h.data.categoria === d.categoria),
   ...todas.filter((h) => h.id !== historia.id && h.data.categoria !== d.categoria),
 ].slice(0, 3);
-const imagem = d.foto ? fotoUrl(d.foto.arquivo, 1200) : undefined;
+const imagem = imagemArtigo(historia, Astro.site);
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Article', headline: d.titulo, description: d.linhaFina,
   datePublished: d.data.toISOString(), inLanguage: 'pt-BR', url, mainEntityOfPage: url,
@@ -32,27 +33,27 @@ const whats = `https://wa.me/?text=${encodeURIComponent(`${d.titulo} ${url}`)}`;
 ---
 <Base titulo={d.titulo} descricao={d.linhaFina} imagem={imagem} tipo="article" jsonld={jsonld}>
   <article style={`--cor:${cat.cor}`}>
-    <header class="materia" style="padding-bottom:0">
-      <a class="etiqueta" href={`/categoria/${d.categoria}/`}>{cat.nome}</a>
-      <span class="meta"> · {historia.minutos} min de leitura · {dataExtenso(d.data)}</span>
-      <h1>{d.titulo}</h1>
-      <p class="linha-fina">{d.linhaFina}</p>
-      <div class="acoes">
+    <div class="materia">
+      <div class="line">
+        <a class="badge" href={`/categoria/${d.categoria}/`}>{cat.nome}</a>
+        <span class="data">{historia.minutos} min de leitura · {dataExtenso(d.data)}</span>
         <Guardar slug={historia.id} />
+      </div>
+      <h1>{d.titulo}</h1>
+      <p class="dek">{d.linhaFina}</p>
+      <div class="acoes">
         <a class="botao-claro" href={whats} target="_blank" rel="noopener">Enviar no WhatsApp</a>
         <button type="button" class="botao-claro" data-copiar={url}>Copiar link</button>
       </div>
-    </header>
-    <figure class="foto-materia">
+    </div>
+    {d.foto && <figure class="foto-materia">
       <Capa historia={historia} largura={1600} carregar="eager" />
-      {d.foto && (
-        <figcaption>
-          {d.foto.descricao}. Foto: {d.foto.credito} ·{' '}
+      <figcaption>
+          {d.foto.descricao}. Crédito: {d.foto.credito} (WebP redimensionado) ·{' '}
           <a href={d.foto.licencaUrl ?? commonsPagina(d.foto.arquivo)} target="_blank" rel="noopener">{d.foto.licenca}</a>, via{' '}
           <a href={commonsPagina(d.foto.arquivo)} target="_blank" rel="noopener">Wikimedia Commons</a>
-        </figcaption>
-      )}
-    </figure>
+      </figcaption>
+    </figure>}
     <div class="materia corpo-texto">
       <Content />
       <aside class="saber-mais">
@@ -63,8 +64,8 @@ const whats = `https://wa.me/?text=${encodeURIComponent(`${d.titulo} ${url}`)}`;
   </article>
 
   <div class="envoltorio">
-    <div class="secao-titulo"><h2>Continue explorando</h2></div>
-    <div class="grade">{relacionadas.map((h) => <Cartao historia={h} />)}</div>
+    <div class="head"><h2>Continue explorando</h2></div>
+    <div class="grid">{relacionadas.map((h) => <Cartao historia={h} />)}</div>
   </div>
 
   <script is:inline>
