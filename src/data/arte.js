@@ -5,3 +5,8 @@ export const colagem = {
   "endurance": "p2",
   "titanic": "p3"
 };
+
+const artes = import.meta.glob('../assets/arte/*.webp', { eager: true, import: 'default' });
+export function arteLocal(h) {
+  return artes[`../assets/arte/${h.id}.webp`];
+}

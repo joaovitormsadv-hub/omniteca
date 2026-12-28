@@ -3,15 +3,17 @@ import Capa from './Capa.astro';
 import Guardar from './Guardar.astro';
 import Icone from './Icone.astro';
 import { CATEGORIAS } from '../config.js';
-import { colagem } from '../data/arte.js';
+import { arteLocal } from '../data/arte.js';
 const { historia, destaque = false } = Astro.props;
 const cat = CATEGORIAS[historia.data.categoria];
-const arte = colagem[historia.id];
+const arte = arteLocal(historia);
 ---
 <section class="cartao" hidden={destaque} data-destaque={destaque || undefined} data-cat={historia.data.categoria}>
   <a href={`/${historia.id}/`}>
-    <div class:list={['photo', arte]} aria-hidden="true">
-      {!arte && <Capa historia={historia} largura={800} />}
+    <div class="photo" aria-hidden="true">
+      {arte ? <img src={arte.src} alt="" width={arte.width} height={arte.height} loading="lazy" decoding="async" /> :
+        historia.data.foto ? <Capa historia={historia} largura={800} /> :
+        <span class="capa-texto">{historia.data.chamada ?? historia.data.titulo}</span>}
     </div>
     <div class="meta">{cat.nome} <small><Icone nome="clock" />{historia.minutos} min de leitura</small></div>
     <h3>{historia.data.titulo}</h3>

@@ -11,7 +11,7 @@ const { cat } = Astro.params;
 const c = CATEGORIAS[cat];
 const lista = (await historias()).filter((h) => h.data.categoria === cat);
 ---
-<Base titulo={`Histórias de ${c.nome}`} descricao={c.descricao}>
+<Base titulo={`${c.nome}: curiosidades e histórias reais`} descricao={c.descricao}>
   <div class="envoltorio">
     <div class="pagina" style="max-width:none;padding-left:0;padding-right:0;padding-bottom:10px">
       <span class="badge" style={`--cor:${c.cor}`}>Gaveta</span>

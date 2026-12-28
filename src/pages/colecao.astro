@@ -4,7 +4,7 @@ import Cartao from '../components/Cartao.astro';
 import { historias } from '../data/util.js';
 const todas = await historias();
 ---
-<Base titulo="Minha coleção" descricao="As histórias que você guardou na Omniteca." ativo="colecao">
+<Base naoIndexar titulo="Minha coleção" descricao="As histórias que você guardou na Omniteca." ativo="colecao">
   <div class="envoltorio">
     <div class="pagina" style="max-width:none;padding-left:0;padding-right:0;padding-bottom:20px">
       <h1>Minha coleção</h1>
@@ -23,14 +23,15 @@ const todas = await historias();
     const grade = document.querySelector('[data-colecao]');
     const vazio = document.querySelector('[data-vazio]');
     const mostrar = () => {
-      let lista = []; try { lista = JSON.parse(localStorage.getItem('omniteca:colecao')) || []; } catch {}
+      const lista = window.omnitecaColecao();
       const itens = [...grade.querySelectorAll('[data-item]')];
       itens.forEach((i) => { i.hidden = !lista.includes(i.dataset.item); });
       lista.forEach((s) => { const i = grade.querySelector(`[data-item="${CSS.escape(s)}"]`); if (i) grade.appendChild(i); });
       vazio.hidden = itens.some((i) => !i.hidden);
     };
     document.addEventListener('colecao-mudou', mostrar);
-    mostrar();
+    if (window.omnitecaColecao) mostrar();
+    else document.addEventListener("DOMContentLoaded", mostrar, { once: true });
   }
   </script>
 </Base>
