@@ -21,7 +21,7 @@ const cat = CATEGORIAS[destaque.data.categoria];
           <b>{cat.nome}</b>
           <small><Icone nome="clock" />{destaque.minutos} min de leitura</small>
         </div>
-        <h1><a href={url}>{amazonia ? <>Uma cidade da Ford<br />no meio da Amazônia?</> : destaque.data.titulo}</a></h1>
+        <h1><a href={url}>{amazonia ? <>Uma cidade da Ford<br />no meio da Amazônia?</> : (destaque.data.chamada ?? destaque.data.titulo)}</a></h1>
         <p>{amazonia ? 'Em busca de borracha para pneus, Henry Ford ergueu uma cidade às margens do rio Tapajós.' : destaque.data.linhaFina}</p>
         <div class="line">
           <a class="read" href={url}>Ler história</a>
@@ -43,6 +43,9 @@ const cat = CATEGORIAS[destaque.data.categoria];
     <p class="vazio" data-sem-resultado hidden>Ainda não há histórias nesta gaveta. Volte em breve.</p>
   </div>
 
+  <div class="categorias" role="navigation" aria-label="Arquivo por categoria">
+    {Object.entries(CATEGORIAS).map(([id, c]) => <a href={`/categoria/${id}/`}>{c.nome}</a>)}
+  </div>
   <script is:inline>
   {
     const botoes = document.querySelectorAll('[data-filtro]');

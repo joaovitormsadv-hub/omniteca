@@ -1,21 +1,21 @@
 ---
 import '../styles/global.css';
 import Icone from '../components/Icone.astro';
-import { colagem } from '../data/arte.js';
+import { arteLocal } from '../data/arte.js';
 import { capaLocal } from '../data/capas.js';
 import Logo from '../components/Logo.astro';
 import { SITE, CATEGORIAS } from '../config.js';
 import { historias } from '../data/util.js';
 
-const { titulo, descricao = SITE.descricao, imagem, tipo = 'website', jsonld, ativo } = Astro.props;
+const { titulo, descricao = SITE.descricao, imagem, tipo = 'website', jsonld, ativo, naoIndexar = false, altImagem, publicado } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} | ${SITE.nome}` : `${SITE.nome}: ${SITE.lema}`;
 const canonico = new URL(Astro.url.pathname, Astro.site).href;
-const imagemOg = imagem ?? new URL('/og.png', Astro.site).href;
+const imagemOg = imagem ?? new URL('/og.png?v=2', Astro.site).href;
 const acervo = await historias();
 const todas = acervo.map((h) => h.id);
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.nome, url: SITE.url, inLanguage: SITE.idioma, description: SITE.descricao },
-  ...(jsonld ? [jsonld] : []),
+  ...(jsonld ? [jsonld].flat() : []),
 ];
 ---
 <!doctype html>
@@ -23,10 +23,15 @@ const ld = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {Astro.url.pathname === '/' && <>
+    <link rel="preload" as="image" href="/painel.webp" media="(min-width:761px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/mobile.webp" media="(max-width:760px)" fetchpriority="high" />
+  </>}
   <title>{tituloCompleto}</title>
   <meta name="description" content={descricao} />
-  <link rel="canonical" href={canonico} />
-  <link rel="icon" href="/icon.png" type="image/png" />
+  <meta name="robots" content={naoIndexar ? 'noindex,follow' : 'max-image-preview:large'} />
+  {!naoIndexar && <link rel="canonical" href={canonico} />}
+  <link rel="icon" href="/olho.png" type="image/png" />
   <link rel="alternate" type="application/rss+xml" title={SITE.nome} href="/rss.xml" />
   <meta name="theme-color" content="#fffdf7" />
   <meta property="og:site_name" content={SITE.nome} />
@@ -36,9 +41,11 @@ const ld = [
   <meta property="og:description" content={descricao} />
   <meta property="og:url" content={canonico} />
   <meta property="og:image" content={imagemOg} />
+  {(altImagem || !imagem) && <meta property="og:image:alt" content={altImagem ?? SITE.nome + ": " + SITE.lema} />}
+  {publicado && <meta property="article:published_time" content={publicado} />}
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" href="/anton.ttf" as="font" type="font/ttf" crossorigin />
-  {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replaceAll('<', '\\u003c')} />)}
 </head>
 <body data-historias={todas.join(',')}>
   <header>
@@ -64,6 +71,8 @@ const ld = [
     <div class="wrap">
       <a href="/" class="logo"><Logo /></a>
       <em>{SITE.lema}</em>
+      <a href="/sobre/#privacidade">Privacidade</a>
+      <a href="/rss.xml">RSS</a>
       <a href="/sobre/">Sobre a Omniteca</a>
       <a class="yt" href={SITE.youtube} target="_blank" rel="noopener"><Icone nome="yt" />YouTube</a>
     </div>
@@ -77,8 +86,8 @@ const ld = [
     <div id="items">
       {acervo.map((h) => (
         <a href={`/${h.id}/`} data-busca={h.data.linhaFina}>
-          <span class:list={['photo', colagem[h.id]]} aria-hidden="true">
-            {!colagem[h.id] && capaLocal(h) && <img src={capaLocal(h).src} alt="" loading="lazy" />}
+          <span class="photo" aria-hidden="true">
+            {(arteLocal(h) || capaLocal(h)) && <img src={(arteLocal(h) ?? capaLocal(h)).src} alt="" loading="lazy" decoding="async" />}
           </span>
           <span>{CATEGORIAS[h.data.categoria].nome}<strong>{h.data.titulo}</strong></span>
         </a>
@@ -124,7 +133,8 @@ const ld = [
     };
 
     const CHAVE = 'omniteca:colecao';
-    const ler = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } };
+    const ler = () => { try { const dados = JSON.parse(localStorage.getItem(CHAVE));
+        return Array.isArray(dados) ? [...new Set(dados)].filter(s => document.body.dataset.historias.split(',').includes(s)) : []; } catch { return []; } };
     const gravar = (l) => { try { localStorage.setItem(CHAVE, JSON.stringify(l)); } catch {} };
     const atualizar = () => {
       const l = ler();

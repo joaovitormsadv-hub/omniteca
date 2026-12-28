@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config.js';
+const correcao = 'https://github.com/joaovitormsadv-hub/omniteca/issues/new';
 ---
 <Base titulo="Sobre a Omniteca" descricao="A Omniteca é um gabinete de curiosidades de hoje: histórias curtas de história, ciência e expedições, contadas a partir de uma pergunta e com as fontes à mostra." ativo="sobre">
   <div class="pagina">
@@ -8,11 +9,15 @@ import { SITE } from '../config.js';
     <h1>{SITE.lema}</h1>
     <p>Antigamente, colecionadores guardavam em armários de muitas gavetas tudo o que achavam curioso: fósseis, mapas, conchas, instrumentos, objetos de terras distantes. Eram os gabinetes de curiosidades, avôs dos museus.</p>
     <p>A Omniteca é um gabinete desses, só que de histórias. Cada gaveta guarda um episódio real de história, ciência ou exploração que vale a pena conhecer, contado em poucos minutos de leitura.</p>
-    <h2>Como contamos as histórias</h2>
-    <p>Toda história começa com uma pergunta. A partir dela, vamos atrás de documentos, pesquisas, arquivos e relatos da época, e as principais fontes ficam no fim de cada texto, em "Para saber mais". As colagens de capa são ilustrações criadas com inteligência artificial. Dentro das matérias, as fotos são de arquivo, quase sempre de domínio público, sempre com o crédito e a licença indicados.</p>
-    <h2>Sua coleção</h2>
+    <h2 id="redacao">Como contamos as histórias</h2>
+    <p>A Redação {SITE.nome} parte de uma pergunta e procura documentos que ajudem a respondê-la. Uma manchete de 1912 mostra o que um jornal afirmou. Para saber se a notícia era verdadeira, é preciso comparar outras fontes.</p>
+    <p>Usamos inteligência artificial na pesquisa, na escrita e na revisão. Parte das histórias é publicada automaticamente após verificações. Em “Para saber mais”, você encontra as fontes para conferir a narrativa. As colagens são ilustrações, não registros históricos. As fotos de arquivo trazem crédito e licença na legenda.</p>
+    <h2 id="correcoes">Encontrou um erro?</h2>
+    <p>Abra um <a href={correcao} rel="noopener" target="_blank">pedido de correção no GitHub</a> com o link da história, o trecho e, se possível, uma fonte. A conversa é pública e exige conta no GitHub. Não envie dados pessoais.</p>
+    <h2 id="privacidade">Privacidade e sua coleção</h2>
     <p>Gostou de uma história? Toque no marcador e ela vai para a sua coleção. A coleção fica salva no seu navegador, sem cadastro: se você limpar os dados do navegador ou trocar de aparelho, ela não vai junto. Sem ideia do que ler? Toque nas setas cruzadas para abrir uma gaveta ao acaso.</p>
+    <p>A busca funciona no seu aparelho. Para apagar a coleção, retire os marcadores ou limpe os dados deste site. A hospedagem é da Cloudflare. Ao seguir links externos, como YouTube e WhatsApp, passam a valer as regras desses serviços.</p>
     <h2>Também em vídeo</h2>
-    <p>Algumas histórias da Omniteca também viram vídeo no nosso <a href={SITE.youtube} target="_blank" rel="noopener">canal no YouTube</a>.</p>
+    <p>Acompanhe os próximos vídeos no nosso <a href={SITE.youtube} target="_blank" rel="noopener">canal no YouTube</a>.</p>
   </div>
 </Base>

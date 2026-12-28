@@ -1,6 +1,6 @@
 ---
-titulo: "O alarme que quase interrompeu o pouso na Lua"
-linhaFina: "A poucos minutos do solo lunar, o computador da Apollo 11 começou a apitar um código que ninguém tinha visto em voo. Por que a missão seguiu?"
+titulo: "Apollo 11: o que significava o alarme 1202 no pouso na Lua?"
+linhaFina: "O computador do módulo lunar avisou que estava sobrecarregado. Em Houston, a equipe precisava decidir se Armstrong e Aldrin podiam continuar a descida."
 categoria: ciencia
 data: 2026-12-27
 foto:
@@ -9,19 +9,19 @@ foto:
   credito: "Neil Armstrong / NASA"
   licenca: "Domínio público"
 fontes:
-  - nome: "Wikipédia: Apollo Guidance Computer (em inglês)"
-    url: "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer"
-  - nome: "NASA: imagem da missão Apollo 11"
-    url: "https://science.nasa.gov/resource/apollo-11-mission-image-astronaut-edwin-aldrin/"
+  - nome: "NASA: o relato de Michael Collins sobre os alarmes 1202 e 1201"
+    url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-11-4.html"
+  - nome: "NASA: entrevista com Jack Garman, da equipe de controle da missão"
+    url: "https://www.nasa.gov/wp-content/uploads/2025/07/garmanjr-3-27-01.pdf"
 ---
 
-Em 20 de julho de 1969, o módulo lunar *Eagle* descia em direção à Lua com Neil Armstrong e Buzz Aldrin a bordo. Faltavam poucos minutos para o pouso quando uma luz amarela acendeu no painel e o computador mostrou um número: 1202. Logo depois, apareceria também o 1201. A voz de Armstrong pelo rádio pedia uma coisa simples: o que é isso?
+Em 20 de julho de 1969, o módulo lunar *Eagle* descia em direção à Lua com Neil Armstrong e Buzz Aldrin a bordo. Faltavam poucos minutos para o pouso quando uma luz amarela acendeu no painel e o computador mostrou um número: 1202. Logo depois, apareceria também o 1201. Armstrong pediu a Houston que explicasse o código.
 
-## O que o computador estava tentando dizer?
+## O que os alarmes 1202 e 1201 queriam dizer?
 
-O computador de bordo das missões Apollo era pequeno para os padrões de hoje: tinha menos memória do que um cartão de banco moderno. Ele dividia o tempo entre várias tarefas, como calcular a trajetória, ler os sensores e atualizar o painel. Os alarmes 1201 e 1202 significavam, em linguagem simples, "tenho mais trabalho do que tempo para fazer".
+O computador de bordo da Apollo 11 dividia o tempo entre várias tarefas, como calcular a trajetória, ler os sensores e atualizar o painel. Os alarmes 1201 e 1202 significavam, em linguagem simples, "tenho mais trabalho do que tempo para fazer".
 
-A causa estava num detalhe: um radar que só seria usado para reencontrar a nave-mãe na volta estava ligado numa posição que mandava ao computador uma enxurrada de dados inúteis. Cada pedido roubava um pedacinho do tempo de processamento. Na hora mais crítica da descida, a conta não fechou.
+Parte da sobrecarga vinha da conexão com o radar de encontro, usado para localizar a nave que continuava em órbita. O computador gastava parte de cada segundo atendendo a pedidos desnecessários do radar. Sobrava menos tempo para fazer as contas da descida.
 
 ## Por que a missão não foi abortada?
 
@@ -29,6 +29,8 @@ Aqui entra o projeto do software, feito pelo Laboratório de Instrumentação do
 
 No controle da missão, em Houston, o controlador Steve Bales e o engenheiro Jack Garman, que tinha estudado esses códigos nos treinamentos, sabiam disso. Em segundos, a resposta foi "go": podem continuar. Armstrong assumiu o controle manual na reta final, desviou de uma área cheia de pedras e pousou o *Eagle* com pouco combustível de sobra.
 
-## O que esse susto ensinou?
+## O que Michael Collins ouviu em órbita?
 
-O episódio virou um exemplo clássico em engenharia de software: um sistema bem projetado não é o que nunca falha, mas o que falha de um jeito previsível e seguro. Uma parte da história também é humana. Os códigos só não viraram pânico porque alguém, meses antes, tinha se dado ao trabalho de entender o que cada um queria dizer.
+Enquanto os dois astronautas desciam, um terceiro acompanhava o problema lá de cima. Michael Collins, que pilotava o módulo de comando em órbita, ouviu o aviso pelo rádio. Também não sabia de cor o que o número queria dizer.
+
+Collins contou depois que pegou a própria lista e procurou o código. Quando encontrou a explicação, Houston já tinha autorizado os colegas a continuar. Pouco depois, a cerca de 900 metros da superfície, apareceu o 1201. Era outro código para o mesmo tipo de sobrecarga.
