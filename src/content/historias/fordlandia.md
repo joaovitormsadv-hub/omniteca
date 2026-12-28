@@ -4,6 +4,12 @@ linhaFina: "Em busca de borracha para pneus, Henry Ford ergueu uma cidade americ
 categoria: historia
 data: 2026-12-28
 destaque: true
+foto:
+  arquivo: "FordlandiaMainWarehouse.jpg"
+  descricao: "Galpão principal de Fordlândia, no Pará, fotografado em 2016"
+  credito: "RodrigoCruzatti"
+  licenca: "CC BY 4.0"
+  licencaUrl: "https://creativecommons.org/licenses/by/4.0/"
 fontes:
   - nome: "Wikipédia: Fordlândia"
     url: "https://pt.wikipedia.org/wiki/Fordl%C3%A2ndia"

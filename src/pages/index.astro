@@ -1,40 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
-import Capa from '../components/Capa.astro';
+import Icone from '../components/Icone.astro';
+import { colagem } from '../data/arte.js';
 import Cartao from '../components/Cartao.astro';
 import Guardar from '../components/Guardar.astro';
 import { historias } from '../data/util.js';
-import { CATEGORIAS, SITE } from '../config.js';
+import { CATEGORIAS } from '../config.js';
 
 const todas = await historias();
 const destaque = todas.find((h) => h.data.destaque) ?? todas[0];
-const resto = todas.filter((h) => h.id !== destaque.id);
+const amazonia = colagem[destaque.id] === 'p0';
+const url = `/${destaque.id}/`;
 const cat = CATEGORIAS[destaque.data.categoria];
 ---
 <Base ativo="historias">
   <div class="envoltorio">
-    <section class="destaque" aria-label="História em destaque">
-      <Capa historia={destaque} largura={1400} carregar="eager" />
-      <div class="texto">
-        <span class="etiqueta">{cat.nome} · {destaque.minutos} min de leitura</span>
-        <h1><a href={`/${destaque.id}/`} style="text-decoration:none">{destaque.data.titulo}</a></h1>
-        <p>{destaque.data.linhaFina}</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-          <a class="ler" href={`/${destaque.id}/`}>Ler história</a>
+    <div class:list={['hero', { alternativa: !amazonia }]} aria-label="História em destaque">
+      <div>
+        <div class="line">
+          <b>{cat.nome}</b>
+          <small><Icone nome="clock" />{destaque.minutos} min de leitura</small>
+        </div>
+        <h1><a href={url}>{amazonia ? <>Uma cidade da Ford<br />no meio da Amazônia?</> : destaque.data.titulo}</a></h1>
+        <p>{amazonia ? 'Em busca de borracha para pneus, Henry Ford ergueu uma cidade às margens do rio Tapajós.' : destaque.data.linhaFina}</p>
+        <div class="line">
+          <a class="read" href={url}>Ler história</a>
           <Guardar slug={destaque.id} />
         </div>
       </div>
-    </section>
+    </div>
 
-    <div class="secao-titulo" id="historias">
-      <h2>Mais descobertas</h2>
-      <div class="filtros" role="group" aria-label="Filtrar por categoria">
+    <div class="head" id="historias">
+      <h2><i aria-hidden="true">✦</i> <span>Mais descobertas</span></h2>
+      <div class="filters" role="group" aria-label="Filtrar por categoria">
         <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
         {Object.entries(CATEGORIAS).map(([id, c]) => <button type="button" data-filtro={id} aria-pressed="false">{c.nome}</button>)}
       </div>
     </div>
-    <div class="grade" data-grade>
-      {resto.map((h) => <Cartao historia={h} />)}
+    <div class="grid" data-grade>
+      {todas.map((h) => <Cartao historia={h} destaque={h.id === destaque.id} />)}
     </div>
     <p class="vazio" data-sem-resultado hidden>Ainda não há histórias nesta gaveta. Volte em breve.</p>
   </div>
@@ -45,8 +49,10 @@ const cat = CATEGORIAS[destaque.data.categoria];
     const cartoes = document.querySelectorAll('[data-grade] .cartao');
     const vazio = document.querySelector('[data-sem-resultado]');
     const aplicar = (f) => {
+      document.querySelector('.hero').hidden = f !== 'todas';
+      document.querySelector('#historias h2 span').textContent = f === 'todas' ? 'Mais descobertas' : 'Histórias';
       let n = 0;
-      cartoes.forEach((c) => { const ok = f === 'todas' || c.dataset.cat === f; c.hidden = !ok; if (ok) n++; });
+      cartoes.forEach((c) => { const ok = f === 'todas' ? !c.hasAttribute('data-destaque') : c.dataset.cat === f; c.hidden = !ok; if (ok) n++; });
       botoes.forEach((b) => b.setAttribute('aria-pressed', b.dataset.filtro === f ? 'true' : 'false'));
       vazio.hidden = n > 0;
     };

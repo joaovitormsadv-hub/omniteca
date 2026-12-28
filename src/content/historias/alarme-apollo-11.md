@@ -4,9 +4,9 @@ linhaFina: "A poucos minutos do solo lunar, o computador da Apollo 11 começou a
 categoria: ciencia
 data: 2026-12-27
 foto:
-  arquivo: "Aldrin_Apollo_11_original.jpg"
+  arquivo: "Aldrin_Apollo_11_(narrow).jpg"
   descricao: "Buzz Aldrin na superfície da Lua, ao lado do módulo lunar Eagle, em 20 de julho de 1969"
-  credito: "Neil Armstrong/NASA"
+  credito: "Neil Armstrong / NASA"
   licenca: "Domínio público"
 fontes:
   - nome: "Wikipédia: Apollo Guidance Computer (em inglês)"

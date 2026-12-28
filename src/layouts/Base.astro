@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import Icone from '../components/Icone.astro';
+import { colagem } from '../data/arte.js';
+import { capaLocal } from '../data/capas.js';
 import Logo from '../components/Logo.astro';
 import { SITE, CATEGORIAS } from '../config.js';
 import { historias } from '../data/util.js';
@@ -8,7 +11,8 @@ const { titulo, descricao = SITE.descricao, imagem, tipo = 'website', jsonld, at
 const tituloCompleto = titulo ? `${titulo} | ${SITE.nome}` : `${SITE.nome}: ${SITE.lema}`;
 const canonico = new URL(Astro.url.pathname, Astro.site).href;
 const imagemOg = imagem ?? new URL('/og.png', Astro.site).href;
-const todas = (await historias()).map((h) => h.id);
+const acervo = await historias();
+const todas = acervo.map((h) => h.id);
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.nome, url: SITE.url, inLanguage: SITE.idioma, description: SITE.descricao },
   ...(jsonld ? [jsonld] : []),
@@ -22,9 +26,9 @@ const ld = [
   <title>{tituloCompleto}</title>
   <meta name="description" content={descricao} />
   <link rel="canonical" href={canonico} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icon.png" type="image/png" />
   <link rel="alternate" type="application/rss+xml" title={SITE.nome} href="/rss.xml" />
-  <meta name="theme-color" content="#16191f" />
+  <meta name="theme-color" content="#fffdf7" />
   <meta property="og:site_name" content={SITE.nome} />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:type" content={tipo} />
@@ -33,69 +37,103 @@ const ld = [
   <meta property="og:url" content={canonico} />
   <meta property="og:image" content={imagemOg} />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/anton.ttf" as="font" type="font/ttf" crossorigin />
   {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 </head>
 <body data-historias={todas.join(',')}>
-  <header class="topo">
-    <div class="envoltorio">
-      <a class="marca" href="/"><Logo /> {SITE.nome}</a>
-      <nav class="menu" aria-label="Principal">
+  <header>
+    <div class="wrap">
+      <a href="/" class="logo"><Logo /></a>
+      <nav id="principal" aria-label="Principal">
         <a href="/#historias" aria-current={ativo === 'historias' ? 'page' : undefined}>Histórias</a>
-        <a href="/colecao/" aria-current={ativo === 'colecao' ? 'page' : undefined}>Minha coleção<span class="contador" data-contador></span></a>
+        <a href="/colecao/" aria-current={ativo === 'colecao' ? 'page' : undefined}>Minha coleção<span data-contador></span></a>
         <a href="/sobre/" aria-current={ativo === 'sobre' ? 'page' : undefined}>Sobre</a>
-        <a href={SITE.youtube} target="_blank" rel="noopener">YouTube</a>
+        <a class="yt" href={SITE.youtube} target="_blank" rel="noopener"><Icone nome="yt" />YouTube</a>
       </nav>
-      <button type="button" class="botao-gaveta" data-abrir-gaveta aria-haspopup="dialog">Abra uma gaveta ☰</button>
+      <div class="tools">
+        <button id="search" aria-label="Pesquisar histórias" aria-haspopup="dialog"><Icone nome="search" /></button>
+        <button class="random" data-surpresa aria-label="Abra uma gaveta" title="História aleatória">
+          <Icone nome="shuffle" /><span>Abra uma gaveta</span>
+        </button>
+        <button id="menu" aria-label="Menu" aria-controls="principal" aria-expanded="false">☰</button>
+      </div>
     </div>
   </header>
-
-  <dialog class="gaveta" id="gaveta" aria-label="Gaveta de navegação">
-    <button type="button" class="fechar" data-fechar-gaveta aria-label="Fechar">×</button>
-    <h2>Abra uma gaveta</h2>
-    <nav>
-      <a href="/#historias">Todas as histórias <span>→</span></a>
-      {Object.entries(CATEGORIAS).map(([id, c]) => (
-        <a href={`/categoria/${id}/`} style={`--cor:${c.cor}`}><span class="etiqueta">{c.nome}</span><span>→</span></a>
-      ))}
-      <a href="/colecao/">Minha coleção <span class="contador" data-contador></span></a>
-      <a href="/sobre/">Sobre a Omniteca <span>→</span></a>
-      <a href={SITE.youtube} target="_blank" rel="noopener">Canal no YouTube <span>↗</span></a>
-    </nav>
-    <button type="button" class="surpresa" data-surpresa>Me surpreenda: história aleatória</button>
-  </dialog>
-
-  <main>
-    <slot />
-  </main>
-
-  <footer class="rodape-site">
-    <div class="envoltorio">
-      <a class="marca" href="/"><Logo /> {SITE.nome}</a>
-      <nav aria-label="Rodapé">
-        <a href="/sobre/">Sobre a Omniteca</a>
-        <a href="/colecao/">Minha coleção</a>
-        <a href="/rss.xml">RSS</a>
-        <a href={SITE.youtube} target="_blank" rel="noopener">YouTube</a>
-      </nav>
-      <small>{SITE.lema} Fotos de arquivo com crédito e licença indicados em cada história.</small>
+  <main class="wrap"><slot /></main>
+  <footer>
+    <div class="wrap">
+      <a href="/" class="logo"><Logo /></a>
+      <em>{SITE.lema}</em>
+      <a href="/sobre/">Sobre a Omniteca</a>
+      <a class="yt" href={SITE.youtube} target="_blank" rel="noopener"><Icone nome="yt" />YouTube</a>
     </div>
   </footer>
+  <dialog aria-labelledby="titulo-busca">
+    <div class="line">
+      <h2 id="titulo-busca">Pesquisar histórias</h2>
+      <button id="close" aria-label="Fechar">×</button>
+    </div>
+    <input type="search" aria-label="Buscar" placeholder="Busque por título, assunto ou palavra" />
+    <div id="items">
+      {acervo.map((h) => (
+        <a href={`/${h.id}/`} data-busca={h.data.linhaFina}>
+          <span class:list={['photo', colagem[h.id]]} aria-hidden="true">
+            {!colagem[h.id] && capaLocal(h) && <img src={capaLocal(h).src} alt="" loading="lazy" />}
+          </span>
+          <span>{CATEGORIAS[h.data.categoria].nome}<strong>{h.data.titulo}</strong></span>
+        </a>
+      ))}
+      <p hidden role="status">Nenhuma história encontrada. Tente outro termo.</p>
+    </div>
+  </dialog>
 
   <script is:inline>
   {
+    const menu = document.getElementById('menu');
+    const nav = document.getElementById('principal');
+    const abrirMenu = (aberto) => {
+      nav.classList.toggle('open', aberto);
+      menu.setAttribute('aria-expanded', String(aberto));
+    };
+    menu.onclick = () => abrirMenu(!nav.classList.contains('open'));
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target)) abrirMenu(false);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') abrirMenu(false); });
+    const modal = document.querySelector('dialog');
+    const campo = modal.querySelector('input');
+    const normalizar = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const resultados = [...modal.querySelectorAll('[data-busca]')].map((a) => ({
+      a, texto: normalizar(a.textContent + ' ' + a.dataset.busca + ' ' + a.pathname)
+    }));
+    campo.oninput = () => {
+      const termo = normalizar(campo.value.trim());
+      resultados.forEach(({ a, texto }) => { a.hidden = !texto.includes(termo); });
+      modal.querySelector('[role=status]').hidden = resultados.some(({ a }) => !a.hidden);
+    };
+    document.getElementById('search').onclick = () => {
+      campo.value = '';
+      campo.oninput();
+      modal.showModal();
+      campo.focus();
+    };
+    document.getElementById('close').onclick = () => modal.close();
+    modal.onclick = (e) => {
+      const r = modal.getBoundingClientRect();
+      if (e.target === modal && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) modal.close();
+    };
+
     const CHAVE = 'omniteca:colecao';
     const ler = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } };
     const gravar = (l) => { try { localStorage.setItem(CHAVE, JSON.stringify(l)); } catch {} };
     const atualizar = () => {
       const l = ler();
-      document.querySelectorAll('[data-contador]').forEach((e) => { e.textContent = l.length ? String(l.length) : ''; });
+      document.querySelectorAll('[data-contador]').forEach((e) => { e.textContent = l.length ? ' (' + l.length + ')' : ''; });
       document.querySelectorAll('[data-guardar]').forEach((b) => {
         const ok = l.includes(b.dataset.guardar);
         b.setAttribute('aria-pressed', ok ? 'true' : 'false');
-        const t = b.querySelector('[data-texto]'); if (t) t.textContent = ok ? 'Guardada' : 'Guardar';
+        b.title = ok ? 'Remover da coleção' : 'Guardar na minha coleção';
+        b.setAttribute('aria-label', b.title);
       });
     };
     document.addEventListener('click', (e) => {
@@ -108,14 +146,11 @@ const ld = [
         document.dispatchEvent(new CustomEvent('colecao-mudou'));
         return;
       }
-      const g = document.getElementById('gaveta');
-      if (e.target.closest('[data-abrir-gaveta]')) { g.showModal(); return; }
-      if (e.target.closest('[data-fechar-gaveta]') || e.target === g) { g.close(); return; }
       if (e.target.closest('[data-surpresa]')) {
         const todas = document.body.dataset.historias.split(',').filter(Boolean);
         const atual = location.pathname.replaceAll('/', '');
         const opcoes = todas.filter((s) => s !== atual);
-        location.href = '/' + opcoes[Math.floor(Math.random() * opcoes.length)] + '/';
+        if (opcoes.length) location.href = '/' + opcoes[Math.floor(Math.random() * opcoes.length)] + '/';
       }
     });
     window.omnitecaColecao = ler;

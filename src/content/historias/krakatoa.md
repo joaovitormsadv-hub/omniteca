@@ -5,8 +5,8 @@ categoria: ciencia
 data: 2026-12-24
 foto:
   arquivo: "Krakatoa_eruption_lithograph.jpg"
-  descricao: "Litografia de 1888 mostrando o Krakatoa em erupção, a partir de uma fotografia de maio de 1883"
-  credito: "Parker & Coward, relatório da Royal Society (1888)"
+  descricao: "Litografia publicada pela Royal Society em 1888 representando a erupção do Krakatoa em 1883"
+  credito: "Parker & Coward, Royal Society (1888)"
   licenca: "Domínio público"
 fontes:
   - nome: "Wikipédia: Erupção do Krakatoa em 1883"
