@@ -21,6 +21,14 @@ fontes:
 
 Às 2h20 da madrugada de 15 de abril de 1912, o Titanic desapareceu nas águas geladas do Atlântico Norte, menos de três horas depois de bater num iceberg. Mais de 1.500 pessoas morreram. Naquele mesmo dia, porém, houve quem abrisse o jornal e lesse que todos estavam a salvo.
 
+## Assista à história
+
+<div style="position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:14px; background:#111;">
+  <iframe src="https://www.youtube-nocookie.com/embed/RSsp7DlljY0" title="Vídeo da Omniteca sobre as notícias do Titanic" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%; border:0;"></iframe>
+</div>
+
+[Assista ao vídeo no YouTube](https://youtu.be/RSsp7DlljY0)
+
 ## Como a notícia viajava em 1912?
 
 Ainda não havia noticiário de rádio para acompanhar o resgate em casa. A informação saía dos navios por telegrafia sem fio, em código Morse, e era captada por estações na costa. Dali seguia por cabo telegráfico até as redações. Para quem lia o telegrama na redação, nem sempre estava claro de qual navio tinha partido a informação.
